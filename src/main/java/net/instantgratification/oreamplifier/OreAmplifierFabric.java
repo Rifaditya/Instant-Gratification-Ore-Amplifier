@@ -70,15 +70,23 @@ public class OreAmplifierFabric implements ModInitializer {
             SERVER_INSTANCE = server;
 
             // Auto-heal: if global rules are 0 they would disable all generation; reset to normal
-            if (server.overworld() != null) {
-                GameRules rules = server.overworld().getGameRules();
-                if (rules.getInt(IG_ORE_VANILLA_GLOBAL) == 0) {
-                    rules.getRule(IG_ORE_VANILLA_GLOBAL).set(200, server);
-                    LOGGER.info("OreAmplifier: Auto-healed vanilla global multiplier to 200.");
-                }
-                if (rules.getInt(IG_ORE_MODDED_GLOBAL) == 0) {
-                    rules.getRule(IG_ORE_MODDED_GLOBAL).set(120, server);
-                    LOGGER.info("OreAmplifier: Auto-healed modded global multiplier to 120.");
+            if (server.getWorldData() != null) {
+                GameRules rules = server.getWorldData().getGameRules();
+                if (rules != null) {
+                    if (rules.getInt(IG_ORE_VANILLA_GLOBAL) == 0) {
+                        GameRules.IntegerValue r = rules.getRule(IG_ORE_VANILLA_GLOBAL);
+                        if (r != null) {
+                            r.set(200, server);
+                            LOGGER.info("OreAmplifier: Auto-healed vanilla global multiplier to 200.");
+                        }
+                    }
+                    if (rules.getInt(IG_ORE_MODDED_GLOBAL) == 0) {
+                        GameRules.IntegerValue r = rules.getRule(IG_ORE_MODDED_GLOBAL);
+                        if (r != null) {
+                            r.set(120, server);
+                            LOGGER.info("OreAmplifier: Auto-healed modded global multiplier to 120.");
+                        }
+                    }
                 }
             }
         });
@@ -88,11 +96,15 @@ public class OreAmplifierFabric implements ModInitializer {
             OreAmplifierConfig.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir());
 
             // Write defaults to new worlds on initialization
-            if (!server.getWorldData().overworldData().isInitialized() && server.overworld() != null) {
-                GameRules rules = server.overworld().getGameRules();
-                rules.getRule(IG_ORE_VANILLA_GLOBAL).set(OreAmplifierConfig.get().vanillaGlobalMultiplier, server);
-                rules.getRule(IG_ORE_MODDED_GLOBAL).set(OreAmplifierConfig.get().moddedGlobalMultiplier, server);
-                LOGGER.info("OreAmplifier: Initialized new world GameRules from config template.");
+            if (server.getWorldData() != null && !server.getWorldData().overworldData().isInitialized()) {
+                GameRules rules = server.getWorldData().getGameRules();
+                if (rules != null) {
+                    GameRules.IntegerValue vr = rules.getRule(IG_ORE_VANILLA_GLOBAL);
+                    if (vr != null) vr.set(OreAmplifierConfig.get().vanillaGlobalMultiplier, server);
+                    GameRules.IntegerValue mr = rules.getRule(IG_ORE_MODDED_GLOBAL);
+                    if (mr != null) mr.set(OreAmplifierConfig.get().moddedGlobalMultiplier, server);
+                    LOGGER.info("OreAmplifier: Initialized new world GameRules from config template.");
+                }
             }
         });
 
