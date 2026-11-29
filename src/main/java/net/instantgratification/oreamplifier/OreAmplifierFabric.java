@@ -68,34 +68,29 @@ public class OreAmplifierFabric implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             SERVER_INSTANCE = server;
-
-            // Auto-heal: if global rules are 0 they would disable all generation; reset to normal
-            if (server.getWorldData() != null) {
-                GameRules rules = server.getWorldData().getGameRules();
-                if (rules != null) {
-                    if (rules.get(IG_ORE_VANILLA_GLOBAL) == 0) {
-                        rules.set(IG_ORE_VANILLA_GLOBAL, 200, server);
-                        LOGGER.info("OreAmplifier: Auto-healed vanilla global multiplier to 200.");
-                    }
-                    if (rules.get(IG_ORE_MODDED_GLOBAL) == 0) {
-                        rules.set(IG_ORE_MODDED_GLOBAL, 120, server);
-                        LOGGER.info("OreAmplifier: Auto-healed modded global multiplier to 120.");
-                    }
-                }
-            }
         });
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // Reload the config to catch any main menu customization
             OreAmplifierConfig.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir());
 
-            // Write defaults to new worlds on initialization
-            if (server.getWorldData() != null && !server.getWorldData().overworldData().isInitialized()) {
-                GameRules rules = server.getWorldData().getGameRules();
-                if (rules != null) {
+            GameRules rules = server.getGameRules();
+            if (rules != null) {
+                // Write defaults to new worlds on initialization
+                if (server.getWorldData() != null && !server.getWorldData().overworldData().isInitialized()) {
                     rules.set(IG_ORE_VANILLA_GLOBAL, OreAmplifierConfig.get().vanillaGlobalMultiplier, server);
                     rules.set(IG_ORE_MODDED_GLOBAL, OreAmplifierConfig.get().moddedGlobalMultiplier, server);
                     LOGGER.info("OreAmplifier: Initialized new world GameRules from config template.");
+                }
+
+                // Auto-heal: if global rules are 0 they would disable all generation; reset to normal
+                if (rules.get(IG_ORE_VANILLA_GLOBAL) == 0) {
+                    rules.set(IG_ORE_VANILLA_GLOBAL, 200, server);
+                    LOGGER.info("OreAmplifier: Auto-healed vanilla global multiplier to 200.");
+                }
+                if (rules.get(IG_ORE_MODDED_GLOBAL) == 0) {
+                    rules.set(IG_ORE_MODDED_GLOBAL, 120, server);
+                    LOGGER.info("OreAmplifier: Auto-healed modded global multiplier to 120.");
                 }
             }
         });

@@ -3,7 +3,10 @@ package net.instantgratification.oreamplifier.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.instantgratification.oreamplifier.OreAmplifierFabric;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class OreFeatureMixin {
 
     @ModifyExpressionValue(method = "place", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/levelgen/feature/OreFeature;size:I"))
-    private int modded$scaleOreVeinSize(int originalSize, WorldGenLevel level) {
+    private int modded$scaleOreVeinSize(int originalSize, WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         if (level != null) {
             try {
                 var serverLevel = level.getLevel();

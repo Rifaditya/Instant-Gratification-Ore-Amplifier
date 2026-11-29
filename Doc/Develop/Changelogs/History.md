@@ -1,5 +1,12 @@
 # History
 
+## [1.3.24+26.3] - 2026-11-29
+
+### MC 26.3 Mixin Startup & Worldgen Hotfix ([BL-OA-014])
+* **What**: Resolved MC `26.3` Fabric startup `InvalidMixinException` on `RepeatingPlacement`, fixed `OreFeatureMixin` parameter capture for `OreFeature.place(...)`, and moved GameRule auto-heal into `SERVER_STARTED`.
+* **Why**: MC `26.3` converted `RepeatingPlacement` into an `interface` and changed `OreFeature.place` to `(WorldGenLevel, ChunkGenerator, RandomSource, BlockPos)`, while calling `WorldData.getGameRules()` during `SERVER_STARTING` failed on 26.3.
+* **How**: Converted `RepeatingPlacementMixin` to `public interface` with 4-argument `modded$amplifyCount(..., Consumer<BlockPos>)`; updated `OreFeatureMixin#modded$scaleOreVeinSize` to `(int, WorldGenLevel, ChunkGenerator, RandomSource, BlockPos)`; moved auto-heal to `SERVER_STARTED` via `server.getGameRules()`; added `testMixinTargetKindParity()` in `OreAmplifierSidednessContractTest`; verified via 17/17 Gradle tests, `code_auditor.py` (exit 0), and live MC 26.3 Fabric Knot vanilla-join probe.
+
 ## [1.3.22+26.3] - 2026-10-28
 
 ### 5-Pillar Testing & Saturated Concurrency Hardening ([BL-OA-003])

@@ -1,6 +1,12 @@
 // Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.oreamplifier.test;
 
+import net.instantgratification.oreamplifier.mixin.OreFeatureMixin;
+import net.instantgratification.oreamplifier.mixin.RarityFilterMixin;
+import net.instantgratification.oreamplifier.mixin.RepeatingPlacementMixin;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.placement.RepeatingPlacement;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -142,5 +148,22 @@ public class OreAmplifierSidednessContractTest {
                 }
             }
         }
+    }
+
+    @Test
+    @DisplayName("Pillar 5: Mixin Classes Match Target Class/Interface Kind")
+    void testMixinTargetKindParity() {
+        assertEquals(RepeatingPlacement.class.isInterface(), RepeatingPlacementMixin.class.isInterface(),
+                "RepeatingPlacementMixin must match RepeatingPlacement interface/class kind");
+        assertTrue(RepeatingPlacementMixin.class.isInterface(),
+                "RepeatingPlacementMixin must be an interface on MC 26.3");
+        assertEquals(OreFeature.class.isInterface(), OreFeatureMixin.class.isInterface(),
+                "OreFeatureMixin must match OreFeature interface/class kind");
+        assertFalse(OreFeatureMixin.class.isInterface(),
+                "OreFeatureMixin must be a class");
+        assertEquals(RarityFilter.class.isInterface(), RarityFilterMixin.class.isInterface(),
+                "RarityFilterMixin must match RarityFilter interface/class kind");
+        assertFalse(RarityFilterMixin.class.isInterface(),
+                "RarityFilterMixin must be a class");
     }
 }

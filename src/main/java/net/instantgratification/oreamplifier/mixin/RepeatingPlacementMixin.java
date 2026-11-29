@@ -13,15 +13,16 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 @Mixin(RepeatingPlacement.class)
-public abstract class RepeatingPlacementMixin {
+public interface RepeatingPlacementMixin {
 
     @ModifyExpressionValue(
         method = "modify",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/placement/RepeatingPlacement;count(Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)I")
     )
-    private int modded$amplifyCount(int originalCount, PlacementContext context, RandomSource random, BlockPos origin) {
+    private int modded$amplifyCount(int originalCount, PlacementContext context, RandomSource random, BlockPos origin, Consumer<BlockPos> output) {
         Optional<PlacedFeature> topFeatureOpt = context.topFeature();
         if (topFeatureOpt.isEmpty()) {
             return originalCount;

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.24+26.3] - 2026-11-29
+
+### Fixed
+- **Minecraft 26.3 Startup & Worldgen Compatibility**: Fixed a Fabric startup crash caused by `RepeatingPlacement` becoming an interface in Minecraft 26.3 (`RepeatingPlacementMixin` converted to an interface mixin with full 4-parameter `modify` signature).
+- **Ore Vein Size Worldgen Binding**: Aligned `OreFeatureMixin` handler parameters with Minecraft 26.3's 4-argument `OreFeature.place` signature so vein-size scaling applies cleanly during chunk generation.
+- **Server Startup Auto-Heal Timing**: Moved GameRule auto-heal checks from `SERVER_STARTING` to `SERVER_STARTED` using `server.getGameRules()`, preventing early startup crashes when world data is not yet ready.
+
 ## [1.3.23+26.3] - 2026-10-29
 
 ### Changed
