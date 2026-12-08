@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <!-- IG: Ore Amplifier | Dasik Studio Vector Icon -->
+  <rect width="128" height="128" fill="#2A2C2E"/>
+  
+  <!-- Central Isometric Ore Block -->
+  <polygon points="64,34 94,50 64,66 34,50" fill="#FFFFFF"/>
+  <polygon points="34,50 64,66 64,98 34,82" fill="#A7AFB9"/>
+  <polygon points="94,50 64,66 64,98 94,82" fill="#D5DCE4"/>
+  <!-- Exact isometric ore crystal facets on all 3 faces -->
+  <polygon points="64,43 74,48.5 64,54 54,48.5" fill="#2A2C2E"/>
+  <polygon points="43,62 53,67.5 53,79.5 43,74" fill="#2A2C2E"/>
+  <polygon points="75,67.5 85,62 85,74 75,79.5" fill="#2A2C2E"/>
+  <!-- Amplifier radiating cluster blocks & + badge -->
+  <rect x="20" y="24" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="98" y="24" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="18" y="88" width="8" height="8" fill="#A7AFB9"/>
+  <rect x="100" y="88" width="8" height="8" fill="#A7AFB9"/>
+  <rect x="61" y="15" width="6" height="14" fill="#FFFFFF"/>
+  <rect x="57" y="19" width="14" height="6" fill="#FFFFFF"/>
+
+</svg>
