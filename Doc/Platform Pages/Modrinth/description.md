@@ -1,9 +1,10 @@
 <p align="center">
+    <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord"></a>
   <a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric" alt="Requires Fabric API"></a>
   <a href="https://modrinth.com/mod/dasik-library"><img src="https://img.shields.io/badge/Requires-Dasik_Library-8A2BE2?style=for-the-badge" alt="Requires Dasik Library"></a>
   <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=java" alt="Java 25">
-  <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License GPLv3">
-  <img src="https://img.shields.io/badge/Minecraft-26.2+-brightgreen?style=for-the-badge" alt="Minecraft 26.2+">
+  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.3-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.3">
 </p>
 
 # ⛏️ Ore Amplifier
@@ -13,7 +14,7 @@
 > [!NOTE]
 > **1 Jar 1 Version Policy:** I build **1 dedicated JAR for each Minecraft version** (e.g. MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation.
 > <br><br>
-> **Dependency Requirement:** For modern Minecraft 26.x releases (26.1.2, 26.2, 26.3+), this mod requires both **Fabric API** and **Dasik Library** (`v1.7.4+`).
+> **Dependency Requirement:** This mod requires both **Fabric API** and **Dasik Library** (`v1.4.0+` on MC 1.20-1.21, `v1.11.2+` on MC 26.x).
 
 How many hours have you spent branch mining at Y=-58, wearing out diamond pickaxes through hundreds of deepslate blocks without finding a single diamond or redstone vein? Searching for Ancient Debris in the Nether can feel like an unending, exhausting chore that pulls you away from building, exploring, and creating.
 
@@ -87,11 +88,10 @@ Ore Amplifier includes a dedicated Brigadier command suite under `/oreamp` with 
 ```text
 /oreamp help                                   → Display in-game help manual and command list
 /oreamp status                                 → View current global rates and active custom override count
-/oreamp get global                             → View vanilla, modded, and vein size global percentages
-/oreamp get <ore_id>                           → Query the exact multiplier for a specific ore block
-/oreamp set global vanilla <0-1000>            → Update vanilla global multiplier (e.g. 300 for 3x)
-/oreamp set global modded <0-1000>             → Update modded global multiplier (e.g. 200 for 2x)
-/oreamp set <ore_id> <0-1000>                  → Override a specific ore (e.g. /oreamp set minecraft:diamond_ore 500)
+/oreamp get <vanilla|modded|vein_size>         → Query current global rate for a category
+/oreamp set <vanilla|modded|vein_size> <val>   → Update a global multiplier (e.g. /oreamp set vanilla 300)
+/oreamp ore <ore_id>                           → Query the exact multiplier for a specific ore block
+/oreamp ore <ore_id> <0-1000>                  → Override a specific ore (e.g. /oreamp ore minecraft:diamond_ore 500)
 /oreamp reset                                  → Reset all multipliers back to official defaults (200/120/100)
 /oreamp reload                                 → Reload JSON config templates & re-sync active GameRules
 ```
@@ -120,11 +120,11 @@ Ore Amplifier includes a dedicated Brigadier command suite under `/oreamp` with 
 
 ### 2. Live In-Game Tuning vs. Global Template
 - **For New Worlds**: Configure global baseline defaults via ModMenu + YACL or edit `config/ore-amplifier.json` before creating your world.
-- **For Existing Worlds**: Use `/oreamp set global <vanilla|modded> <val>` or `/gamerule ig:ore_vanilla_global <val>`. Settings apply to all newly generated chunks immediately with zero server restart!
+- **For Existing Worlds**: Use `/oreamp set vanilla <val>`, `/oreamp set modded <val>`, or `/gamerule ig:ore_vanilla_global <val>`. Settings apply to all newly generated chunks immediately with zero server restart!
 
 ### 3. Dialing In Custom Mineral Economies
-- Want diamonds to be common while keeping iron scarce? Run `/oreamp set minecraft:diamond_ore 400` and `/oreamp set minecraft:iron_ore 100`.
-- Want massive mega-veins? Increase `ig:ore_vein_size_multiplier` to `200` or `300`. This multiplies the block count inside each individual vein cluster.
+- Want diamonds to be common while keeping iron scarce? Run `/oreamp ore minecraft:diamond_ore 400` and `/oreamp ore minecraft:iron_ore 100`.
+- Want massive mega-veins? Increase `ig:ore_vein_size_multiplier` to `200` or `300` via `/oreamp set vein_size 200`. This multiplies the block count inside each individual vein cluster.
 
 ### 4. Exploring & Verifying Amplification in New Chunks
 - Remember that Minecraft generates world terrain once per chunk. Travel past your existing chunk boundaries to discover freshly generated terrain containing your amplified ore density.
@@ -148,14 +148,24 @@ If you enjoy **Ore Amplifier**, these companion mods from the **Instant Gratific
 
 ---
 
+### 💬 Join the Community & Get Support
+Looking for help, want to test early beta builds, or vote on upcoming features? Join my official Discord community!
+<p align="center">
+  <a href="https://discord.gg/EV99bgAFqb">
+    <img src="https://img.shields.io/badge/💬_Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Official Discord">
+  </a>
+</p>
+
+---
+
 ## ☕ Support
 
-If you enjoy the **Instant Gratification Collection**, consider fueling future development!
+If you enjoy the **Instant Gratification Collection**, consider fueling future updates!
 
 <p align="center">
-  <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
-  <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
-  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
+  <a href="https://ko-fi.com/rifaditya"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+  <a href="https://sociabuzz.com/rifaditya"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
+  <a href="https://saweria.co/rifaditya"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
 </p>
 
 > [!NOTE]
@@ -165,21 +175,22 @@ If you enjoy the **Instant Gratification Collection**, consider fueling future d
 
 ## 📜 Credits & Modpack Permissions
 
-| Property | Information |
+| Role / Property | Author / Link |
 | :--- | :--- |
 | **Creator / Author** | **Dasik** (Rifaditya) |
-| **Collection** | Instant Gratification Collection |
-| **License** | [GNU General Public License v3.0 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html) |
-| **Source Code** | [GitHub - Rifaditya/Instant-Gratification-Ore-Amplifier](https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier) |
-| **Issue Tracker** | [GitHub Issues](https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier/issues) |
-| **Documentation / Wiki** | [GitHub Wiki](https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier/wiki) |
+| **Community** | [Official Discord](https://discord.gg/EV99bgAFqb) |
+| **Collection** | Instant Gratification |
+| **License** | [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/) |
+| **Source Code** | Available on direct request via [Discord](https://discord.gg/EV99bgAFqb) or email (`dasikigaijinn.dev@gmail.com`) |
+| **Issue Tracker** | [Discord Support](https://discord.gg/EV99bgAFqb) |
+| **Documentation / Wiki** | [Official Documentation Portal](https://dasik-mc-studio.pages.dev/instant-gratification-ore-amplifier/) |
 
 > [!IMPORTANT]
 > **📦 Modpack Permissions & Distribution:**<br>
 > You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (**Modrinth** or **CurseForge**). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited.
 > <br><br>
 > **⚖️ License & Fork Guidelines (No Zero-Change Re-uploads):**<br>
-> This project is open-source under the **GNU GPLv3**. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under GPLv3 with proper attribution.<br>
+> This project is open-source under [**DSRL v1.0**](https://rifaditya.github.io/DSRL/). You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under **DSRL v1.0** with proper attribution.<br>
 > **However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.**
 
 ---
