@@ -18,7 +18,7 @@
 | **模组加载器** | Fabric (需 Fabric API) |
 | **必要依赖** | [Dasik Library](https://modrinth.com/mod/dasik-library) (≥1.8.2), Fabric API |
 | **可选依赖** | [YACL v3](https://modrinth.com/mod/yacl), [Mod Menu](https://modrinth.com/mod/modmenu) |
-| **开源协议** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
+| **授权协议** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 | **作者** | Dasik (Rifaditya) |
 
 ---
