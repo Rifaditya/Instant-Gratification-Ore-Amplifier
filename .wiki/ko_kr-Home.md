@@ -17,7 +17,7 @@
 | **환경** | 클라이언트 & 서버 (`*`) |
 | **모드 로더** | Fabric (Fabric API 필요) |
 | **필수 모드** | [Dasik Library](https://modrinth.com/mod/dasik-library) (≥1.8.2), Fabric API |
-| **라이선스** | GNU General Public License v3.0 (GPLv3) |
+| **라이선스** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 | **제작자** | Dasik (Rifaditya) |
 
 ---

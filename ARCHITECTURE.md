@@ -22,4 +22,4 @@
 
 ## 4. Verification & Testing
 - `OreAmplifierTest`: Unit tests for vanilla ore heuristics, blacklist, stochastic rounding math, sparse delta pruning, and `@ConfigOption` reflection.
-- `OreAmplifierSidednessContractTest`: Pillar 5 verification ensuring zero client classes in common sources and GNU GPLv3 headers.
+- `OreAmplifierSidednessContractTest`: Pillar 5 verification ensuring zero client classes in common sources and headerless source hygiene (DSRL v1.0).
