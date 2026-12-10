@@ -18,7 +18,7 @@
 | **Загрузчик модов** | Fabric (требуется Fabric API) |
 | **Зависимости** | [Dasik Library](https://modrinth.com/mod/dasik-library) (≥1.8.2), Fabric API |
 | **Опционально** | [YACL v3](https://modrinth.com/mod/yacl), [Mod Menu](https://modrinth.com/mod/modmenu) |
-| **Лицензия** | GNU General Public License v3.0 (GPLv3) |
+| **Лицензия** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 | **Автор** | Dasik (Rifaditya) |
 
 ---
