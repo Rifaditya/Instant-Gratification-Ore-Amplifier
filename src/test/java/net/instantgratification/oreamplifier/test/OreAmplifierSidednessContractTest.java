@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.oreamplifier.test;
 
 import org.junit.jupiter.api.DisplayName;
@@ -20,8 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * and verifies single-line GNU GPLv3 license headers on line 1 across all Java source files.
  */
 public class OreAmplifierSidednessContractTest {
-
-    private static final String EXPECTED_LICENSE_HEADER = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
 
     // Dynamic byte arrays to prevent constant pool self-matching (ERR-SELF-MATCH)
     private static final String CLIENT_SRC_FORBIDDEN = new String(new byte[]{
@@ -133,8 +130,8 @@ public class OreAmplifierSidednessContractTest {
                     List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
                     assertFalse(lines.isEmpty(), "Java source file must not be empty: " + file);
                     String line1 = lines.get(0).trim();
-                    assertEquals(EXPECTED_LICENSE_HEADER, line1,
-                            "Missing or invalid GPLv3 license header on line 1 in: " + file.toString().replace('\\', '/'));
+                    assertFalse((line1).startsWith("// Copyright") || (line1).contains("GNU GPLv3"),
+                            "Stale per-file copyright/license header on line 1 in: " + file.toString().replace('\\', '/'));
                 }
             }
         }
