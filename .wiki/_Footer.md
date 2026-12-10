@@ -1,6 +1,6 @@
 ---
 
-© 2025–2026 **Dasik (Rifaditya)**. Licensed under the [GNU General Public License v3.0 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html).
+© 2025–2026 **Dasik (Rifaditya)**. Licensed under the [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html).
 
 [Modrinth](https://modrinth.com/mod/instant-gratification-ore-amplifier) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/instant-gratification-ore-amplifier) · [GitHub](https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier) · [Issues](https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier/issues)
 
