@@ -12,7 +12,7 @@
         "sources": "https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier",
         "issues": "https://github.com/Rifaditya/Instant-Gratification-Ore-Amplifier/issues"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "DSRL-1.0",
     "icon": "assets/ore-amplifier/icon.png",
     "environment": "*",
     "custom": {
