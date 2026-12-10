@@ -17,7 +17,7 @@
 | **Umgebung** | Client & Server (`*`) |
 | **Mod-Loader** | Fabric (benötigt Fabric API) |
 | **Abhängigkeiten** | [Dasik Library](https://modrinth.com/mod/dasik-library) (≥1.8.2), Fabric API |
-| **Lizenz** | GNU General Public License v3.0 (GPLv3) |
+| **Lizenz** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 | **Autor** | Dasik (Rifaditya) |
 
 ---
