@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0+26.2] - 2026-12-19
+
+### Fixed
+- **Server Startup GameRule Compatibility**: Moved global multiplier initialization and auto-heal out of `SERVER_STARTING` into `SERVER_STARTED` using `server.getGameRules()`, resolving the MC 26.2 compile failure and premature GameRule access risk.
+- **Placed-Feature Blacklist Tags**: `#c:ore_amplifier_blacklist` and `#ore-amplifier:blacklist` placed-feature tags are now enforced during worldgen (previously declared but unused), with caches automatically refreshed on `/reload`.
+- **Live `/oreamp status` & Override Reporting**: `/oreamp status` now reads live world GameRules instead of stale JSON defaults, and `/oreamp ore <id>` reports config overrides accurately to match worldgen precedence.
+- **Post-Reload Config Saving**: Fixed a stale config reference inside the command save callback so `/oreamp set` keeps persisting after running `/oreamp reload`.
+- **Lifecycle, Bounds & Thread Safety**: Cleared the static server reference on server stop, guarded `RarityFilter` against `chance <= 0`, converted amplification logging to an atomic counter, normalized `perOreMultipliers` against `null` or non-concurrent maps loaded from JSON, and tightened the MC dependency range to `>=26.2- <26.3-` so 26.2 builds cannot load on MC 26.3.
+
+### Changed
+- **Worldgen Hot-Path Optimization**: Replaced per-vein dynamic GameRule registration during chunk generation with cached metadata and read-only lookups, eliminating unnecessary allocations, lock contention on config override reads, and off-thread registry mutation.
+- **Vein Size Scaling Safety**: Extracted vein-size scaling into overflow-saturated double math clamped safely to `Integer.MAX_VALUE`.
+
 ## [1.3.23+26.2] - 2026-10-29
 
 ### Changed

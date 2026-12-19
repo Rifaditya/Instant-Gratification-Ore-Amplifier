@@ -1,11 +1,17 @@
 package net.instantgratification.oreamplifier;
 
-import net.dasik.social.api.config.ConfigOption;
 import java.nio.file.Path;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.dasik.social.api.config.ConfigHelper;
+import net.dasik.social.api.config.ConfigOption;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class OreAmplifierConfig {
-    private static OreAmplifierConfig INSTANCE = new OreAmplifierConfig();
-    private static Path CONFIG_PATH;
+    private static final Logger LOGGER = LoggerFactory.getLogger("OreAmplifier");
+    private static volatile OreAmplifierConfig INSTANCE = new OreAmplifierConfig();
+    private static volatile Path CONFIG_PATH;
 
     public static final int VERSION = 1;
     public int configVersion = VERSION;
@@ -22,7 +28,7 @@ public class OreAmplifierConfig {
             nameKey = "config.ore-amplifier.vanillaGlobalMultiplier",
             descriptionKey = "config.ore-amplifier.vanillaGlobalMultiplier.description"
     )
-    public int vanillaGlobalMultiplier = 200;
+    public volatile int vanillaGlobalMultiplier = 200;
 
     @ConfigOption(
             category = "general",
@@ -36,7 +42,7 @@ public class OreAmplifierConfig {
             nameKey = "config.ore-amplifier.moddedGlobalMultiplier",
             descriptionKey = "config.ore-amplifier.moddedGlobalMultiplier.description"
     )
-    public int moddedGlobalMultiplier = 120;
+    public volatile int moddedGlobalMultiplier = 120;
 
     @ConfigOption(
             category = "general",
@@ -50,15 +56,27 @@ public class OreAmplifierConfig {
             nameKey = "config.ore-amplifier.veinSizeMultiplier",
             descriptionKey = "config.ore-amplifier.veinSizeMultiplier.description"
     )
-    public int veinSizeMultiplier = 100;
-    public java.util.Map<String, Integer> perOreMultipliers = new java.util.concurrent.ConcurrentHashMap<>();
+    public volatile int veinSizeMultiplier = 100;
 
-    public synchronized int getOreOverride(String oreId) {
-        return perOreMultipliers.getOrDefault(oreId, -1);
+    public volatile Map<String, Integer> perOreMultipliers = new ConcurrentHashMap<>();
+
+    public int getOreOverride(String oreId) {
+        if (oreId == null) {
+            return -1;
+        }
+        Map<String, Integer> map = this.perOreMultipliers;
+        if (map == null) {
+            return -1;
+        }
+        Integer value = map.get(oreId);
+        return value != null ? value : -1;
     }
 
     public synchronized void setOreOverride(String oreId, int multiplier) {
-        if (oreId == null) return;
+        if (oreId == null) {
+            return;
+        }
+        ensureConcurrentOverrides();
         if (multiplier <= 0 || multiplier == 100) {
             perOreMultipliers.remove(oreId);
         } else {
@@ -66,9 +84,24 @@ public class OreAmplifierConfig {
         }
     }
 
+    public synchronized void ensureConcurrentOverrides() {
+        Map<String, Integer> map = this.perOreMultipliers;
+        if (map == null) {
+            this.perOreMultipliers = new ConcurrentHashMap<>();
+        } else if (!(map instanceof ConcurrentHashMap<?, ?>)) {
+            ConcurrentHashMap<String, Integer> concurrent = new ConcurrentHashMap<>();
+            for (Map.Entry<String, Integer> entry : map.entrySet()) {
+                if (entry.getKey() != null && entry.getValue() != null) {
+                    concurrent.put(entry.getKey(), entry.getValue());
+                }
+            }
+            this.perOreMultipliers = concurrent;
+        }
+    }
+
     public static synchronized void load(Path configDir) {
         CONFIG_PATH = configDir.resolve("ore-amplifier.json");
-        INSTANCE = net.dasik.social.api.config.ConfigHelper.load(
+        OreAmplifierConfig loaded = ConfigHelper.load(
                 CONFIG_PATH,
                 INSTANCE,
                 OreAmplifierConfig.class,
@@ -76,24 +109,29 @@ public class OreAmplifierConfig {
                 config -> config.configVersion,
                 (config, ver) -> config.configVersion = ver,
                 null,
-                org.slf4j.LoggerFactory.getLogger("OreAmplifier")
+                LOGGER
         );
+        if (loaded == null) {
+            loaded = new OreAmplifierConfig();
+        }
+        loaded.ensureConcurrentOverrides();
+        loaded.pruneDefaults();
+        INSTANCE = loaded;
     }
 
     public static synchronized void save() {
-        if (CONFIG_PATH == null) return;
-        INSTANCE.pruneDefaults();
-        net.dasik.social.api.config.ConfigHelper.save(
-                CONFIG_PATH,
-                INSTANCE,
-                org.slf4j.LoggerFactory.getLogger("OreAmplifier")
-        );
+        Path path = CONFIG_PATH;
+        if (path == null) {
+            return;
+        }
+        OreAmplifierConfig current = INSTANCE;
+        current.pruneDefaults();
+        ConfigHelper.save(path, current, LOGGER);
     }
 
     public synchronized void pruneDefaults() {
-        if (perOreMultipliers != null) {
-            perOreMultipliers.entrySet().removeIf(e -> e.getValue() == null || e.getValue() <= 0 || e.getValue() == 100);
-        }
+        ensureConcurrentOverrides();
+        perOreMultipliers.entrySet().removeIf(e -> e.getValue() == null || e.getValue() <= 0 || e.getValue() == 100);
     }
 
     public static OreAmplifierConfig get() {
