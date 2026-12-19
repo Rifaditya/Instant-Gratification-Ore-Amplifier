@@ -68,9 +68,12 @@ public class OreAmplifierConcurrencyLoadTest {
                         int amplified = OreLogic.getAmplifiedCount(amount, mult, threadRandom);
                         assertTrue(amplified >= 0, "Amplified count must never be negative");
 
-                        // 2. Concurrent feature identification
+                        // 2. Concurrent feature identification, read-only multiplier lookup, vein scaling, and logging
                         Identifier id = testIds[(threadId + op) % testIds.length];
                         OreLogic.shouldAmplify(id);
+                        OreLogic.getMultiplier(id, null);
+                        assertTrue(OreLogic.scaleVeinSize(amount, mult) >= 1, "Scaled vein size must be >= 1");
+                        OreLogic.logAmplification(id, amount, amplified, mult);
 
                         // 3. Concurrent config mutations, reads, and pruning
                         OreAmplifierConfig config = OreAmplifierConfig.get();

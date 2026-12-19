@@ -148,4 +148,34 @@ public class OreAmplifierCommandTest {
         assertEquals("ore-amplifier", OreLogic.MOD_BLACKLIST_BLOCK.location().getNamespace());
         assertEquals("blacklist", OreLogic.MOD_BLACKLIST_BLOCK.location().getPath());
     }
+
+    @Test
+    @DisplayName("Pillar 3: Save Callback Writes to Live Post-Reload Config Instance")
+    void testSaveCallbackUsesCurrentConfigInstance() throws Exception {
+        java.nio.file.Path tempDir = java.nio.file.Files.createTempDirectory("ore-amp-cmd-test");
+        try {
+            net.instantgratification.oreamplifier.OreAmplifierConfig.load(tempDir);
+            net.instantgratification.oreamplifier.OreAmplifierConfig beforeReload =
+                    net.instantgratification.oreamplifier.OreAmplifierConfig.get();
+            var bridge = OreCommand.createBridge();
+
+            // Simulate /oreamp reload replacing OreAmplifierConfig.INSTANCE
+            net.instantgratification.oreamplifier.OreAmplifierConfig.load(tempDir);
+            net.instantgratification.oreamplifier.OreAmplifierConfig afterReload =
+                    net.instantgratification.oreamplifier.OreAmplifierConfig.get();
+
+            bridge.getRuleEntry("vanilla").setCurrentValue(375);
+            bridge.executeSave(null);
+
+            assertEquals(375, afterReload.vanillaGlobalMultiplier,
+                    "Save callback must mutate the active post-reload config instance");
+            if (beforeReload != afterReload) {
+                assertNotEquals(375, beforeReload.vanillaGlobalMultiplier,
+                        "Save callback must not mutate the stale pre-reload config instance");
+            }
+        } finally {
+            java.nio.file.Files.deleteIfExists(tempDir.resolve("ore-amplifier.json"));
+            java.nio.file.Files.deleteIfExists(tempDir);
+        }
+    }
 }
