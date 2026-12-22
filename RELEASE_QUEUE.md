@@ -5,7 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
-- [ ] **1.4.0+26.2** (2026-12-19) - Root-code fix and worldgen optimization: replaced `WorldData.getGameRules()` with `SERVER_STARTED` `server.getGameRules()`, eliminated mid-worldgen dynamic GameRule registry unfreezing, activated `PlacedFeature` blacklist tags, fixed stale `/oreamp status` and post-reload save callback, hardened config concurrency/null safety, tightened MC bounds to `>=26.2- <26.3-`, and fixed Loom 1.15.x `lwjgl-freetype` resolution and profile sync (`[BL-OA-015]`).
+- [x] **1.4.0+26.2** (2026-12-19) - Root-code fix and worldgen optimization: replaced `WorldData.getGameRules()` with `SERVER_STARTED` `server.getGameRules()`, eliminated mid-worldgen dynamic GameRule registry unfreezing, activated `PlacedFeature` blacklist tags, fixed stale `/oreamp status` and post-reload save callback, hardened config concurrency/null safety, tightened MC bounds to `>=26.2- <26.3-`, and fixed Loom 1.15.x `lwjgl-freetype` resolution and profile sync (`[BL-OA-015]`).
 - [x] **`1.3.23+26.2`** (2026-10-29) - Migrated to Universal Brigadier Command Framework and reactive GameRuleCommandBridge ([BL-OA-004]).
 - [x] **`1.3.22+26.2`** (2026-10-28) - Adopted 5-pillar testing harness and saturated arithmetic guards ([BL-OA-003]).
 - [x] **`1.3.21+26.2`** (2026-10-18) - **UniversalConfigScreen Migration ([BL-OA-005])**: Migrated ModMenu configuration screen to DasikLibrary's centralized UniversalConfigScreen & purged YaclScreenHelper.
