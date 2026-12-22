@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.0+26.3] - 2026-12-22
+
+### Changed
+- **Worldgen Hot-Path Optimization (`BL-OA-016`)**: Replaced deprecated `DynamicGameRuleManager.registerInteger()` calls during chunk generation with read-only `getIntRule()` lookups, added bounded `META_CACHE`, `BLOCK_BLACKLIST_CACHE`, and `PLACED_FEATURE_BLACKLIST_CACHE`, activated `#c:ore_amplifier_blacklist` / `#ore-amplifier:blacklist` `PlacedFeature` tags, and switched `OreLogic.LOG_COUNT` to `AtomicInteger`.
+- **Lifecycle & Datapack Cache Hygiene**: Added `SERVER_STOPPED` cleanup (`SERVER_INSTANCE = null`), `END_DATA_PACK_RELOAD` tag-cache invalidation, and pure heuristic block scanning during `onInitialize()`.
+
+### Fixed
+- **Config Thread-Safety & Precedence**: Added `volatile` publication and `ConcurrentHashMap` normalization in `OreAmplifierConfig`, aligned `getMultiplierDetails()` with config override precedence, fixed `/oreamp status` to read live `ServerLevel` GameRules, fixed `createBridge().setSaveCallback` writing to a stale pre-reload config instance, and fixed `en_us.json` `vanillaGlobalMultiplier` default tooltip (`200`).
+- **Worldgen Guards & Vein Saturation**: Added null/`chance <= 0` guards and `multiplier == 100` fast path across `RepeatingPlacementMixin`, `RarityFilterMixin`, and `OreFeatureMixin` (preserving MC `26.3` `RepeatingPlacement` interface and 4-arg `OreFeature.place` signatures), plus overflow-saturated `scaleVeinSize()`.
+
 ## [1.3.24+26.3] - 2026-11-29
 
 ### Fixed

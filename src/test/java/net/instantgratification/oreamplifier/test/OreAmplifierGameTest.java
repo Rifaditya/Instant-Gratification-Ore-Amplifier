@@ -114,4 +114,73 @@ public class OreAmplifierGameTest {
         java.util.List<java.lang.reflect.Field> fields = (java.util.List<java.lang.reflect.Field>) method.invoke(null, OreAmplifierConfig.class);
         assertEquals(3, fields.size(), "Should discover exactly 3 @ConfigOption annotated fields");
     }
+
+    @Test
+    @DisplayName("Pillar 4: Hot-Path getMultiplier Never Registers New Dynamic GameRules")
+    void testGetMultiplierDoesNotMutateDynamicRules() {
+        int before = net.dasik.social.api.gamerule.DynamicGameRuleManager.getDynamicRules().size();
+        for (int i = 0; i < 50; i++) {
+            Identifier unseen = Identifier.fromNamespaceAndPath("unseen_mod", "deep_test_ore_" + i);
+            assertEquals(100, OreLogic.getMultiplier(unseen, null));
+            assertTrue(OreLogic.getMultiplierDetails(unseen, null).contains("Global Modded Fallback"));
+        }
+        int after = net.dasik.social.api.gamerule.DynamicGameRuleManager.getDynamicRules().size();
+        assertEquals(before, after, "Read-only worldgen lookups must never register new dynamic GameRules");
+    }
+
+    @Test
+    @DisplayName("Pillar 4: getMultiplierDetails Matches Config Override Precedence")
+    void testMultiplierDetailsMatchesConfigOverride() {
+        Identifier testId = Identifier.fromNamespaceAndPath("detail_mod", "cobalt_ore");
+        OreAmplifierConfig cfg = OreAmplifierConfig.get();
+        cfg.setOreOverride(testId.toString(), 450);
+        try {
+            assertEquals(450, OreLogic.getMultiplier(testId, null));
+            assertEquals("450% (Config Override)", OreLogic.getMultiplierDetails(testId, null));
+        } finally {
+            cfg.setOreOverride(testId.toString(), 100);
+        }
+    }
+
+    @Test
+    @DisplayName("Pillar 4: Config Normalizes Non-Concurrent and Null Override Maps")
+    void testConfigNormalizationAndNullJsonSafety() throws Exception {
+        OreAmplifierConfig cfg = new OreAmplifierConfig();
+        java.util.Map<String, Integer> nonConcurrent = new java.util.LinkedHashMap<>();
+        nonConcurrent.put("mod:tin_ore", 250);
+        cfg.perOreMultipliers = nonConcurrent;
+        cfg.ensureConcurrentOverrides();
+        assertInstanceOf(java.util.concurrent.ConcurrentHashMap.class, cfg.perOreMultipliers);
+        assertEquals(250, cfg.getOreOverride("mod:tin_ore"));
+
+        cfg.perOreMultipliers = null;
+        assertEquals(-1, cfg.getOreOverride("mod:tin_ore"));
+        assertEquals(-1, cfg.getOreOverride(null));
+        cfg.setOreOverride("mod:zinc_ore", 300);
+        assertEquals(300, cfg.getOreOverride("mod:zinc_ore"));
+
+        java.nio.file.Path tempDir = java.nio.file.Files.createTempDirectory("ore-amp-cfg-test");
+        try {
+            java.nio.file.Files.writeString(tempDir.resolve("ore-amplifier.json"),
+                    "{\"configVersion\":1,\"vanillaGlobalMultiplier\":200,\"moddedGlobalMultiplier\":120,\"veinSizeMultiplier\":100,\"perOreMultipliers\":null}");
+            OreAmplifierConfig.load(tempDir);
+            OreAmplifierConfig loaded = OreAmplifierConfig.get();
+            assertNotNull(loaded.perOreMultipliers);
+            assertInstanceOf(java.util.concurrent.ConcurrentHashMap.class, loaded.perOreMultipliers);
+            assertEquals(-1, loaded.getOreOverride("mod:missing_ore"));
+        } finally {
+            java.nio.file.Files.deleteIfExists(tempDir.resolve("ore-amplifier.json"));
+            java.nio.file.Files.deleteIfExists(tempDir);
+        }
+    }
+
+    @Test
+    @DisplayName("Pillar 4: Heuristic Pre-Filter Accepts Ores and Rejects Blacklisted/Non-Ores")
+    void testShouldAmplifyByHeuristic() {
+        assertTrue(OreLogic.shouldAmplifyByHeuristic(Identifier.fromNamespaceAndPath("minecraft", "iron_ore")));
+        assertTrue(OreLogic.shouldAmplifyByHeuristic(Identifier.fromNamespaceAndPath("minecraft", "ancient_debris")));
+        assertFalse(OreLogic.shouldAmplifyByHeuristic(Identifier.fromNamespaceAndPath("minecraft", "amethyst_geode")));
+        assertFalse(OreLogic.shouldAmplifyByHeuristic(Identifier.fromNamespaceAndPath("minecraft", "stone")));
+        assertFalse(OreLogic.shouldAmplifyByHeuristic(null));
+    }
 }

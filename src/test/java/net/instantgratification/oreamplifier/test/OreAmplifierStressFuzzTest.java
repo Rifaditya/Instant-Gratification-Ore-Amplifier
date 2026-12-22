@@ -88,6 +88,33 @@ public class OreAmplifierStressFuzzTest {
     }
 
     @Test
+    @DisplayName("Pillar 1: Chaos Fuzzing of scaleVeinSize Saturation Bounds (20,000 iterations)")
+    void testScaleVeinSizeChaosFuzzing() {
+        Random javaRand = new Random(DETERMINISTIC_SEED);
+        assertEquals(1000, OreLogic.scaleVeinSize(1000, 100), "100% vein scale must preserve 1000");
+        assertEquals(1500, OreLogic.scaleVeinSize(1000, 150), "150% vein scale on 1000 must yield 1500");
+
+        for (int i = 0; i < FUZZ_ITERATIONS; i++) {
+            int originalSize = (i < BOUNDARY_VALUES.length)
+                    ? BOUNDARY_VALUES[i]
+                    : (javaRand.nextBoolean() ? BOUNDARY_VALUES[javaRand.nextInt(BOUNDARY_VALUES.length)] : javaRand.nextInt(20_000) - 5_000);
+
+            int multiplierPercent = (i < BOUNDARY_VALUES.length)
+                    ? BOUNDARY_VALUES[i]
+                    : (javaRand.nextBoolean() ? BOUNDARY_VALUES[javaRand.nextInt(BOUNDARY_VALUES.length)] : javaRand.nextInt(2_000) - 500);
+
+            int scaled = OreLogic.scaleVeinSize(originalSize, multiplierPercent);
+            if (originalSize <= 0 || multiplierPercent <= 100) {
+                assertEquals(originalSize, scaled, "Non-positive size or <=100% scale must return originalSize");
+            } else {
+                assertTrue(scaled >= 1, "Positive vein scale must saturate >= 1 (size=" + originalSize + ", mult=" + multiplierPercent + ")");
+            }
+        }
+        assertEquals(Integer.MAX_VALUE, OreLogic.scaleVeinSize(Integer.MAX_VALUE, 500),
+                "Extreme vein size scaling must saturate to Integer.MAX_VALUE");
+    }
+
+    @Test
     @DisplayName("Pillar 1: Chaos Fuzzing of shouldAmplify Identifier Heuristics and Blacklists")
     void testShouldAmplifyChaosFuzzing() {
         // Null safety

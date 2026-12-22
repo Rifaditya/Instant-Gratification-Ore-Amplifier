@@ -16,6 +16,15 @@ repositories {
     mavenCentral()
     maven { url = "https://maven.isxander.dev/releases" }
     maven { url = "https://maven.terraformersmc.com/releases/" }
+    // Loom 1.15.x skips forceLWJGLFromMavenCentral() when "MavenCentralLWJGL" already exists,
+    // preventing it from blocking Mojang's patched org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3.
+    maven {
+        name = 'MavenCentralLWJGL'
+        url = 'https://libraries.minecraft.net/'
+        content {
+            includeVersion 'org.lwjgl', 'lwjgl-freetype', '3.4.1-mojang-2.15.0.3'
+        }
+    }
 }
 
 dependencies {
@@ -76,7 +85,8 @@ jar {
             'Implementation-Version'  : project.mod_version,
             'Implementation-Vendor'   : "Dasik",
             'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-            'X-Origin-Signature'      : "0xDA51C"
+            'X-Origin-Signature'      : "0xDA51C",
+            'X-Origin-License'        : "DSRL v1.0"
         ])
     }
 }
@@ -97,27 +107,35 @@ afterEvaluate {
                     def mcVer = project.hasProperty('minecraft_version') ? project.minecraft_version.toString() : ""
                     def targetSubdir = mcVer.startsWith("26.3") ? "MC 26.3" :
                                        mcVer.startsWith("26.2") ? "MC 26.2" :
-                                       mcVer.startsWith("26.1") ? "MC 26.1" :
+                                       mcVer.startsWith("26.1") ? "MC 26.1.2" :
                                        mcVer.startsWith("1.21.11") ? "MC 1.21.11" :
                                        mcVer.startsWith("1.21") ? "MC 1.21.1" :
                                        mcVer.startsWith("1.20") ? "MC 1.20.1" : "MC Unknown"
 
-                    // 1. Central Versioned Archive
+                    // 1. Subproject Versioned Archive
                     def archiveDir = file("../Archive Jar of all versions/${targetSubdir}")
                     archiveDir.mkdirs()
                     copy {
                         from jarFile
                         into archiveDir
                     }
-                    println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to central Archive directory: ${archiveDir.canonicalPath}"
+                    println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to subproject Archive directory: ${archiveDir.canonicalPath}"
+
+                    // 1b. Central Collection Archive
+                    def collectionArchive = file("../../Archive Jar of all versions/${targetSubdir}")
+                    collectionArchive.mkdirs()
+                    copy {
+                        from jarFile
+                        into collectionArchive
+                    }
+                    println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to central Archive directory: ${collectionArchive.canonicalPath}"
 
                     // 2. Dynamic Modrinth Profile Sync (Strictly matching target Minecraft version)
                     def targetProfiles = mcVer.startsWith("26.3") ? [
                         file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.3/mods"),
                         file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods")
                     ] : mcVer.startsWith("26.2") ? [
-                        file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.2 (1)/mods"),
-                        file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.x test the latest/mods")
+                        file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.2 (1)/mods")
                     ] : mcVer.startsWith("26.1") ? [
                         file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.1.2/mods")
                     ] : mcVer.startsWith("1.21.11") ? [

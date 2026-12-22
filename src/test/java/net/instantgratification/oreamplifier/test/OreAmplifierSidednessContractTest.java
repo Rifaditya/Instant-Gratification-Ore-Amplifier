@@ -20,9 +20,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Pillar 5: Sidedness & Mixin Contract Verification Suite for Ore Amplifier.
- * Asserts complete client separation in common sources and bytecode,
- * and verifies single-line GNU GPLv3 license headers on line 1 across all Java source files.
+ * Pillar 5: Sidedness, Lifecycle & Mixin Contract Verification Suite for Ore Amplifier.
  */
 public class OreAmplifierSidednessContractTest {
 
@@ -47,10 +45,6 @@ public class OreAmplifierSidednessContractTest {
         Path direct = Paths.get(relative);
         if (Files.exists(direct)) {
             return direct;
-        }
-        Path sub263 = Paths.get("Instant Gratification Collection/Ore Amplifier/Ore Amplifier v26.3/ore-amplifier", relative);
-        if (Files.exists(sub263)) {
-            return sub263;
         }
         Path sub262 = Paths.get("Instant Gratification Collection/Ore Amplifier/Ore Amplifier v26.2/ore-amplifier", relative);
         if (Files.exists(sub262)) {
@@ -80,7 +74,6 @@ public class OreAmplifierSidednessContractTest {
 
             for (Path file : javaFiles) {
                 String fileName = file.getFileName().toString();
-                // Skip client-only integration classes
                 if (fileName.equals("OreAmplifierClient.java") || fileName.equals("ModMenuIntegration.java")) {
                     continue;
                 }
@@ -123,8 +116,8 @@ public class OreAmplifierSidednessContractTest {
     }
 
     @Test
-    @DisplayName("Pillar 5: Exact Single-Line GPLv3 License Header Present On Line 1")
-    void testGplv3LicenseHeadersPresent() throws IOException {
+    @DisplayName("Pillar 5: DSRL v1.0 - No Stale Per-File Copyright or GPLv3 Line-1 Headers")
+    void testNoStaleLicenseHeaders() throws IOException {
         Path[] roots = new Path[] {
                 resolvePath("src/main/java"),
                 resolvePath("src/test/java")
@@ -140,7 +133,7 @@ public class OreAmplifierSidednessContractTest {
                     List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
                     assertFalse(lines.isEmpty(), "Java source file must not be empty: " + file);
                     String line1 = lines.get(0).trim();
-                    assertFalse((line1).startsWith("// Copyright") || (line1).contains("GNU GPLv3"),
+                    assertFalse(line1.startsWith("// Copyright") || line1.contains("GNU GPLv3"),
                             "Stale per-file copyright/license header on line 1 in: " + file.toString().replace('\\', '/'));
                 }
             }
@@ -162,5 +155,37 @@ public class OreAmplifierSidednessContractTest {
                 "RarityFilterMixin must match RarityFilter interface/class kind");
         assertFalse(RarityFilterMixin.class.isInterface(),
                 "RarityFilterMixin must be a class");
+    }
+
+    @Test
+    @DisplayName("Pillar 5: Server Lifecycle Safety (No GameRules in SERVER_STARTING, Cleanup in SERVER_STOPPED)")
+    void testServerLifecycleSafety() throws IOException {
+        Path entrypoint = resolvePath("src/main/java/net/instantgratification/oreamplifier/OreAmplifierFabric.java");
+        assertTrue(Files.exists(entrypoint), "OreAmplifierFabric.java must exist");
+        String source = Files.readString(entrypoint, StandardCharsets.UTF_8);
+
+        assertFalse(source.contains("getWorldData().getGameRules()"),
+                "WorldData.getGameRules() must not be referenced anywhere in OreAmplifierFabric.java");
+
+        int startingIdx = source.indexOf("ServerLifecycleEvents.SERVER_STARTING.register(");
+        assertTrue(startingIdx >= 0, "SERVER_STARTING listener must be present");
+        int startingEnd = source.indexOf("});", startingIdx);
+        assertTrue(startingEnd > startingIdx, "SERVER_STARTING listener block must close cleanly");
+        String startingBlock = source.substring(startingIdx, startingEnd);
+        assertFalse(startingBlock.contains("getGameRules()"),
+                "SERVER_STARTING must never call getGameRules() (ERR-20261120-001)");
+        assertFalse(startingBlock.contains("overworld()"),
+                "SERVER_STARTING must never call overworld() (ERR-20261120-001)");
+        assertFalse(startingBlock.contains("getLevel("),
+                "SERVER_STARTING must never call getLevel() (ERR-20261120-001)");
+
+        assertTrue(source.contains("ServerLifecycleEvents.SERVER_STOPPED.register("),
+                "SERVER_STOPPED listener must clear static SERVER_INSTANCE");
+        assertTrue(source.contains("SERVER_INSTANCE = null;"),
+                "SERVER_STOPPED must null out SERVER_INSTANCE to prevent server retention leaks");
+        assertTrue(source.contains("ServerLifecycleEvents.END_DATA_PACK_RELOAD.register("),
+                "END_DATA_PACK_RELOAD listener must invalidate tag caches");
+        assertTrue(source.contains("OreLogic.clearTagCaches();"),
+                "Lifecycle listeners must clear OreLogic tag caches");
     }
 }

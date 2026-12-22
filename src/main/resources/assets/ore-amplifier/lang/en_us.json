@@ -15,7 +15,7 @@
     "config.ore-amplifier.group.options": "Multiplier Options",
     "config.ore-amplifier.warning": "Configure global default settings. Active worlds can be adjusted in-game via Game Rules.",
     "config.ore-amplifier.vanillaGlobalMultiplier": "Vanilla Ore Fallback Multiplier",
-    "config.ore-amplifier.vanillaGlobalMultiplier.description": "The base multiplier for all Vanilla ores. Default is 100.",
+    "config.ore-amplifier.vanillaGlobalMultiplier.description": "The base multiplier for all Vanilla ores. Default is 200.",
     "config.ore-amplifier.moddedGlobalMultiplier": "Modded Ore Fallback Multiplier",
     "config.ore-amplifier.moddedGlobalMultiplier.description": "The base multiplier for all non-vanilla modded ores. Default is 100.",
     "gamerule.minecraft.ig_ore_vein_size_multiplier": "Ore Vein Size Multiplier (%)",

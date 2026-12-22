@@ -3,6 +3,7 @@ package net.instantgratification.oreamplifier;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.List;
+import java.util.Map;
 import net.dasik.social.api.command.GameRuleCommandBridge;
 import net.dasik.social.api.command.ModCommandDispatcher;
 import net.dasik.social.api.command.UniversalCommandRegistry;
@@ -36,10 +37,19 @@ public final class OreCommand {
             .withModName(MOD_NAME)
             .withBridge(bridge)
             .withStatusSupplier(level -> {
-                int vanilla = OreAmplifierConfig.get().vanillaGlobalMultiplier;
-                int modded = OreAmplifierConfig.get().moddedGlobalMultiplier;
-                int veinSize = OreAmplifierConfig.get().veinSizeMultiplier;
-                int activeOverrides = OreAmplifierConfig.get().perOreMultipliers.size();
+                OreAmplifierConfig cfg = OreAmplifierConfig.get();
+                GameRules rules = (level != null) ? level.getGameRules() : null;
+                int vanilla = (rules != null && OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL != null)
+                        ? rules.get(OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL)
+                        : cfg.vanillaGlobalMultiplier;
+                int modded = (rules != null && OreAmplifierFabric.IG_ORE_MODDED_GLOBAL != null)
+                        ? rules.get(OreAmplifierFabric.IG_ORE_MODDED_GLOBAL)
+                        : cfg.moddedGlobalMultiplier;
+                int veinSize = (rules != null && OreAmplifierFabric.IG_ORE_VEIN_SIZE != null)
+                        ? rules.get(OreAmplifierFabric.IG_ORE_VEIN_SIZE)
+                        : cfg.veinSizeMultiplier;
+                Map<String, Integer> overrides = cfg.perOreMultipliers;
+                int activeOverrides = overrides != null ? overrides.size() : 0;
                 return List.of(
                     "Vanilla Global Multiplier: " + vanilla + "%",
                     "Modded Global Multiplier: " + modded + "%",
@@ -49,11 +59,21 @@ public final class OreCommand {
             })
             .withReloadAction(server -> {
                 OreAmplifierConfig.load(FabricLoader.getInstance().getConfigDir());
+                OreLogic.clearTagCaches();
                 if (server != null) {
                     GameRules rules = server.getGameRules();
-                    rules.set(OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL, OreAmplifierConfig.get().vanillaGlobalMultiplier, server);
-                    rules.set(OreAmplifierFabric.IG_ORE_MODDED_GLOBAL, OreAmplifierConfig.get().moddedGlobalMultiplier, server);
-                    rules.set(OreAmplifierFabric.IG_ORE_VEIN_SIZE, OreAmplifierConfig.get().veinSizeMultiplier, server);
+                    if (rules != null) {
+                        OreAmplifierConfig current = OreAmplifierConfig.get();
+                        if (OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL != null) {
+                            rules.set(OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL, current.vanillaGlobalMultiplier, server);
+                        }
+                        if (OreAmplifierFabric.IG_ORE_MODDED_GLOBAL != null) {
+                            rules.set(OreAmplifierFabric.IG_ORE_MODDED_GLOBAL, current.moddedGlobalMultiplier, server);
+                        }
+                        if (OreAmplifierFabric.IG_ORE_VEIN_SIZE != null) {
+                            rules.set(OreAmplifierFabric.IG_ORE_VEIN_SIZE, current.veinSizeMultiplier, server);
+                        }
+                    }
                 }
             })
             .withCustomSubcommand(Commands.literal("ore")
@@ -67,8 +87,9 @@ public final class OreCommand {
                             source.sendFailure(Component.literal("§c" + id + " is not recognized as an amplifiable ore block.§r"));
                             return 0;
                         }
-                        int mult = OreLogic.getMultiplier(id, source.getServer().getGameRules());
-                        String details = OreLogic.getMultiplierDetails(id, source.getServer().getGameRules());
+                        GameRules rules = source.getServer().getGameRules();
+                        int mult = OreLogic.getMultiplier(id, rules);
+                        String details = OreLogic.getMultiplierDetails(id, rules);
                         source.sendSuccess(() -> Component.literal("§e[Ore Multiplier]§r §a" + id + "§r: §b" + mult + "%§r (" + details + ")"), false);
                         return 1;
                     })
@@ -99,21 +120,30 @@ public final class OreCommand {
 
     public static GameRuleCommandBridge createBridge() {
         GameRuleCommandBridge bridge = new GameRuleCommandBridge();
-        OreAmplifierConfig config = OreAmplifierConfig.get();
+        OreAmplifierConfig initial = OreAmplifierConfig.get();
 
-        bridge.registerInteger("vanilla", OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL, config.vanillaGlobalMultiplier, 1, 1000);
-        bridge.registerInteger("modded", OreAmplifierFabric.IG_ORE_MODDED_GLOBAL, config.moddedGlobalMultiplier, 1, 1000);
-        bridge.registerInteger("vein_size", OreAmplifierFabric.IG_ORE_VEIN_SIZE, config.veinSizeMultiplier, 100, 500);
+        bridge.registerInteger("vanilla", OreAmplifierFabric.IG_ORE_VANILLA_GLOBAL, initial.vanillaGlobalMultiplier, 1, 1000);
+        bridge.registerInteger("modded", OreAmplifierFabric.IG_ORE_MODDED_GLOBAL, initial.moddedGlobalMultiplier, 1, 1000);
+        bridge.registerInteger("vein_size", OreAmplifierFabric.IG_ORE_VEIN_SIZE, initial.veinSizeMultiplier, 100, 500);
 
         bridge.setSaveCallback(server -> {
+            // Always resolve the live config instance so writes after /oreamp reload are never lost.
+            OreAmplifierConfig current = OreAmplifierConfig.get();
+
             Object v = bridge.getRuleEntry("vanilla") != null ? bridge.getRuleEntry("vanilla").getCurrentValue() : null;
-            if (v instanceof Number n) config.vanillaGlobalMultiplier = n.intValue();
+            if (v instanceof Number n) {
+                current.vanillaGlobalMultiplier = n.intValue();
+            }
 
             Object m = bridge.getRuleEntry("modded") != null ? bridge.getRuleEntry("modded").getCurrentValue() : null;
-            if (m instanceof Number n) config.moddedGlobalMultiplier = n.intValue();
+            if (m instanceof Number n) {
+                current.moddedGlobalMultiplier = n.intValue();
+            }
 
             Object s = bridge.getRuleEntry("vein_size") != null ? bridge.getRuleEntry("vein_size").getCurrentValue() : null;
-            if (s instanceof Number n) config.veinSizeMultiplier = n.intValue();
+            if (s instanceof Number n) {
+                current.veinSizeMultiplier = n.intValue();
+            }
 
             OreAmplifierConfig.save();
         });
