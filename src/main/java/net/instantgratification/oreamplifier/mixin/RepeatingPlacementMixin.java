@@ -26,7 +26,7 @@ public interface RepeatingPlacementMixin {
         if (context == null) {
             return originalCount;
         }
-        WorldGenLevel worldGenLevel = context.getLevel();
+        WorldGenLevel worldGenLevel = context.level();
         if (worldGenLevel == null) {
             return originalCount;
         }

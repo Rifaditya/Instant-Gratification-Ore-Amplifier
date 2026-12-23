@@ -9,6 +9,8 @@ import net.instantgratification.oreamplifier.OreLogic;
 import net.minecraft.SharedConstants;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseBox;
+import net.minecraft.commands.SuggestionBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.Bootstrap;
@@ -80,6 +82,11 @@ public class OreAmplifierCommandTest {
             CommandNode<CommandSourceStack> child = root.getChild(sub);
             assertNotNull(child, "Subcommand /oreamp " + sub + " must exist in tree");
         }
+
+        assertDoesNotThrow(() -> SuggestionBox.fromFullTree(dispatcher),
+                "Ore Amplifier command tree must convert cleanly via SuggestionBox.fromFullTree");
+        assertDoesNotThrow(() -> ParseBox.fromFullTree(dispatcher),
+                "Ore Amplifier command tree must convert cleanly via ParseBox.fromFullTree");
     }
 
     @Test

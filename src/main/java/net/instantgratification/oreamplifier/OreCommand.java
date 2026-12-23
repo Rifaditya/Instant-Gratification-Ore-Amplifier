@@ -1,17 +1,19 @@
 package net.instantgratification.oreamplifier;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.List;
 import java.util.Map;
 import net.dasik.social.api.command.GameRuleCommandBridge;
 import net.dasik.social.api.command.ModCommandDispatcher;
 import net.dasik.social.api.command.UniversalCommandRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -78,8 +80,8 @@ public final class OreCommand {
             })
             .withCustomSubcommand(Commands.literal("ore")
                 .then(Commands.argument("ore", IdentifierArgument.id())
-                    .suggests((context, suggestionsBuilder) -> SharedSuggestionProvider.suggestResource(
-                        BuiltInRegistries.BLOCK.keySet().stream().filter(OreLogic::shouldAmplify), suggestionsBuilder))
+                    .suggests(SuggestionProviders.serverOnly((server, context, suggestionsBuilder) -> SuggestionContext.suggestResource(
+                        BuiltInRegistries.BLOCK.keySet().stream().filter(OreLogic::shouldAmplify), suggestionsBuilder)))
                     .executes(context -> {
                         CommandSourceStack source = context.getSource();
                         Identifier id = IdentifierArgument.getId(context, "ore");
@@ -93,12 +95,12 @@ public final class OreCommand {
                         source.sendSuccess(() -> Component.literal("§e[Ore Multiplier]§r §a" + id + "§r: §b" + mult + "%§r (" + details + ")"), false);
                         return 1;
                     })
-                    .then(Commands.argument("multiplier", IntegerArgumentType.integer(0, 1000))
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .then(Commands.argument("multiplier", IntegerArgument.integer(0, 1000))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .executes(context -> {
                             CommandSourceStack source = context.getSource();
                             Identifier id = IdentifierArgument.getId(context, "ore");
-                            int val = IntegerArgumentType.getInteger(context, "multiplier");
+                            int val = IntegerArgument.getInteger(context, "multiplier");
                             if (!OreLogic.shouldAmplify(id)) {
                                 source.sendFailure(Component.literal("§c" + id + " is not recognized as an amplifiable ore block.§r"));
                                 return 0;

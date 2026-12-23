@@ -28,7 +28,7 @@ public class RarityFilterMixin {
         if (this.chance <= 0 || context == null) {
             return;
         }
-        WorldGenLevel worldGenLevel = context.getLevel();
+        WorldGenLevel worldGenLevel = context.level();
         if (worldGenLevel == null) {
             return;
         }

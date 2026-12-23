@@ -1,238 +1,151 @@
 <p align="center">
-    <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
+  <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&amp;logo=fabric" alt="Requires Fabric API"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-8A2BE2?style=for-the-badge" alt="Requires Dasik Library"></a>
-  <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&amp;logo=java" alt="Java 25">
-  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-purple?style=for-the-badge" alt="Requires Dasik Library"></a>
+  <img src="https://img.shields.io/badge/Environment-Server_&amp;_Client-success?style=for-the-badge" alt="Server &amp; Client">
+  <img src="https://img.shields.io/badge/Language-Java_17_to_25-orange?style=for-the-badge&amp;logo=java" alt="Java 17 to 25">
+  <a href="https://rifaditya.github.io/DSRL/license.html"><img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0"></a>
   <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.3-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.3">
 </p>
-<h2>⛏️ Ore Amplifier</h2>
-<blockquote><p><strong>"Stop Grinding. Start Crafting. Supercharge Your World's Mineral Wealth."</strong></p></blockquote>
-<blockquote><p><strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (e.g. MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation. <br><br> <strong>Dependency Requirement:</strong> This mod requires both <strong>Fabric API</strong> and <strong>Dasik Library</strong> (<code>v1.4.0+</code> on MC 1.20-1.21, <code>v1.11.2+</code> on MC 26.x).</p></blockquote>
-<p>How many hours have you spent branch mining at Y=-58, wearing out diamond pickaxes through hundreds of deepslate blocks without finding a single diamond or redstone vein? Searching for Ancient Debris in the Nether can feel like an unending, exhausting chore that pulls you away from building, exploring, and creating.</p>
-<p><strong>Ore Amplifier</strong> solves resource scarcity permanently. It gives you complete mathematical authority over ore generation in newly generated chunks. Double vanilla ores, quintuple modded copper or tin, make Ancient Debris plentiful, or tweak individual ore rates down to custom percentages—all dynamically controlled via in-game GameRules and Brigadier commands with zero world-save modification!</p>
-<p>Part of the <strong>Instant Gratification Collection</strong> — mods that respect the player's time.</p>
+<h2>Ore Amplifier</h2>
+<blockquote><p><strong>"Configurable ore placement multipliers for vanilla and modded veins in newly generated chunks."</strong></p></blockquote>
+<p><strong>Ore Amplifier</strong> scales ore vein placement counts and optional vein cluster sizes during world generation using Fabric Mixins (<code>RepeatingPlacementMixin</code>, <code>RarityFilterMixin</code>, and <code>OreFeatureMixin</code>), controlled dynamically by global GameRules, per-ore overrides, and the <code>/oreamp</code> command suite.</p>
+<p>Part of the <strong>Instant Gratification Collection</strong> — mods designed to respect the player's time.</p>
+<blockquote><p><strong>1 Jar 1 Version Policy &amp; Dependencies:</strong> - <strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (<code>1.20.1</code>, <code>1.21.1</code>, <code>1.21.11</code>, <code>26.1.2</code>, <code>26.2</code>, <code>26.3</code>). Download the build matching your Minecraft installation. - <strong>Required Dependencies:</strong> Requires <strong><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api">Fabric API</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary">Dasik Library</a></strong> (<code>&gt;=1.4.0</code> on <code>1.20.1</code>–<code>1.21.11</code>, <code>&gt;=1.11.2</code> on <code>26.1.2</code>–<code>26.3</code>). - <strong>Server-Side Compatible:</strong> Generated blocks are standard vanilla/modded blocks; clients joining servers do not need Ore Amplifier installed.</p></blockquote>
 <hr>
-<h2>✨ Features</h2>
+<h2>Features</h2>
 <p align="center">
   <img src="https://raw.githubusercontent.com/Rifaditya/Instant-Gratification-Ore-Amplifier/refs/heads/main/Images/image.png" alt="Dense Ore Generation Demonstration" width="85%"><br>
-  <em>Supercharged ore vein distribution: find rich mineral seams naturally while exploring caves</em>
+  <em>Amplified ore placement in newly generated chunks</em>
 </p>
-<h3>📈 Stochastic Vein Placement Scaling</h3>
-<p>Rather than crude block-replacement hacks, Ore Amplifier hooks directly into Minecraft's native feature placement engine (<code>RepeatingPlacementMixin</code>). It multiplies the number of attempts and successful vein placements per chunk:</p>
+<h3>Stochastic Vein Placement Scaling</h3>
 <ul>
-  <li><strong>Default 2x Vanilla Ores (<code>200%</code>)</strong>: Finds twice as many iron, gold, coal, lapis, redstone, diamond, and emerald veins.</li>
-  <li><strong>Default 1.2x Modded Ores (<code>120%</code>)</strong>: Gives companion tech and magic mods a sensible head start.</li>
-  <li><strong>Stochastic Rounding</strong>: Fractional percentages (like <code>150%</code>) use probabilistic mathematical rounding, guaranteeing fair distribution across chunks without statistical drift.</li>
+  <li><strong>Vanilla Default (<code>200%</code>):</strong> Doubles average placement attempts for vanilla ores.</li>
+  <li><strong>Modded Default (<code>120%</code>):</strong> Scales compatible modded ore generation to <code>1.2x</code> by default.</li>
+  <li><strong>Stochastic Rounding:</strong> Fractional percentages (such as <code>150%</code> or <code>120%</code>) roll probabilistically for the fractional extra attempt per chunk.</li>
+  <li><strong>Vein Size Multiplier (<code>100%</code>–<code>500%</code>):</strong> Increases individual cluster size (<code>OreFeature.size</code>) when set above <code>100</code>.</li>
 </ul>
-<h3>🏔️ Nether &amp; Deepslate Scaling</h3>
-<p>Ancient Debris, Nether Quartz, Nether Gold, and deepslate minerals are fully recognized and scaled. Strike gold in the Nether wastes or uncover abundant Ancient Debris seams without spending days mining beds into netherrack.</p>
-<h3>⛏️ Native Fortune &amp; Smelting Synergy</h3>
-<p>Because amplified generation creates real, authentic vanilla ore blocks in the world, your vanilla tools, Fortune enchantments, and Silk Touch pickaxes work with 100% vanilla parity. Break amplified raw iron veins with Fortune III to reap massive mineral yields, or smelt raw ore blocks in your blast furnaces.</p>
-<h3>🔍 Automatic Modded Ore Discovery</h3>
-<p>Zero tedious manual configuration:</p>
+<h3>Automatic Modded Ore Discovery &amp; Blacklists</h3>
 <ul>
-  <li>Scans registry registries upon initialization and automatically identifies any registered block containing <code>"ore"</code> or <code>"debris"</code> in its name.</li>
-  <li>Dynamically creates independent GameRules for every detected ore (e.g. <code>ig:ore_techreborn_tin_ore</code>, <code>ig:ore_create_zinc_ore</code>).</li>
-  <li>Applies global fallback rules (<code>ig:ore_modded_global</code>) to any newly discovered modded ores.</li>
-</ul>
-<h3>🛡️ Convention Tag Blacklisting &amp; Anti-Crash Safety</h3>
-<ul>
-  <li><strong>Tag Registries</strong>: Supports <code>c:ore_amplifier_blacklist</code> and <code>ore-amplifier:blacklist</code> across both placed features and blocks, allowing datapacks and modpacks to protect sensitive custom worldgen features.</li>
-  <li><strong>Anti-Crash Guard</strong>: Automatically blacklists non-ore structures like Amethyst Geodes and Monster Rooms (<code>minecraft:monster_room</code>).</li>
-  <li><strong>Auto-Heal Safeguard</strong>: Detects if global multipliers are accidentally set to <code>0</code> and heals them to default baseline values on world start to prevent missing ore generation.</li>
-</ul>
-<h3>🧩 Compatibility &amp; HUD Integration</h3>
-<ul>
-  <li><strong>Server-Side Native</strong>: Generated blocks are 100% vanilla. Players connecting to a dedicated server running Ore Amplifier do not need the mod installed on their client!</li>
-  <li><strong>YetAnotherConfigLib (YACL) &amp; ModMenu</strong>: Modify global default templates in singleplayer via an optional main-menu graphical settings screen.</li>
-  <li><strong>Exploration &amp; Chunk Pruning</strong>: Applies to newly generated chunks. Existing chunks can be updated with tools like MCA Selector or by exploring new horizons.</li>
+  <li><strong>Targeted Heuristic (<code>OreLogic.shouldAmplify</code>):</strong> Automatically registers dynamic GameRules (<code>ig:ore_&lt;namespace&gt;_&lt;path&gt;</code>) for blocks matching ore naming conventions (<code>_ore</code>, <code>_ore_</code>, <code>ore_</code>, exact <code>ore</code>, or <code>minecraft</code> <code>debris</code>).</li>
+  <li><strong>Datapack Blacklists &amp; Built-In Guards:</strong> Respects <code>#c:ore_amplifier_blacklist</code> and <code>#ore-amplifier:blacklist</code> on blocks and placed features, statically excludes <code>minecraft:amethyst_geode</code>, <code>minecraft:monster_room</code>, and <code>minecraft:monster_room_deep</code>, and restores <code>0</code> global multipliers to defaults (<code>200</code> / <code>120</code>) on startup.</li>
 </ul>
 <p align="center">
   <img src="https://raw.githubusercontent.com/Rifaditya/Instant-Gratification-Ore-Amplifier/refs/heads/main/Images/2026-02-21_01.36.22.png" alt="Native GameRules UI with Ore Amplifier Category" width="85%"><br>
-  <em>Native Edit Game Rules screen showing human-readable names generated by DasikLibrary</em>
+  <em>Edit Game Rules screen showing categorized Ore Amplifier rules</em>
 </p>
 <hr>
-<h2>📊 Quick Reference &amp; Mechanics Matrix</h2>
+<h2>Quick Reference Matrix</h2>
 <table>
   <thead>
     <tr>
-      <th>Ore Category / Feature</th>
+      <th>Category</th>
       <th>Vanilla Default</th>
-      <th>Ore Amplifier Default</th>
-      <th>Maximum Safe Limit</th>
-      <th>Tuning Mechanic</th>
+      <th>Default Rate</th>
+      <th>Range</th>
+      <th>GameRule</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Vanilla Ores Global</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td><strong><code>200%</code> (2.0x)</strong></td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Controlled by <code>ig:ore_vanilla_global</code></td>
+      <td><code>100%</code></td>
+      <td><code>200%</code> (<code>2.0x</code>)</td>
+      <td><code>1–1000</code></td>
+      <td><code>ig:ore_vanilla_global</code></td>
     </tr>
     <tr>
       <td><strong>Modded Ores Global</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td><strong><code>120%</code> (1.2x)</strong></td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Controlled by <code>ig:ore_modded_global</code></td>
+      <td><code>100%</code></td>
+      <td><code>120%</code> (<code>1.2x</code>)</td>
+      <td><code>1–1000</code></td>
+      <td><code>ig:ore_modded_global</code></td>
     </tr>
     <tr>
       <td><strong>Vein Size Multiplier</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td><strong><code>100%</code> (1.0x)</strong></td>
-      <td><code>500%</code> (5.0x)</td>
-      <td>Controlled by <code>ig:ore_vein_size_multiplier</code></td>
+      <td><code>100%</code></td>
+      <td><code>100%</code> (<code>1.0x</code>)</td>
+      <td><code>100–500</code></td>
+      <td><code>ig:ore_vein_size_multiplier</code></td>
     </tr>
     <tr>
-      <td><strong>Diamond Ore</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td>Inherits Vanilla (2x)</td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Override: <code>ig:ore_minecraft_diamond_ore</code></td>
-    </tr>
-    <tr>
-      <td><strong>Ancient Debris</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td>Inherits Vanilla (2x)</td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Override: <code>ig:ore_minecraft_ancient_debris</code></td>
-    </tr>
-    <tr>
-      <td><strong>Iron &amp; Deepslate Iron</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td>Inherits Vanilla (2x)</td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Override: <code>ig:ore_minecraft_iron_ore</code></td>
-    </tr>
-    <tr>
-      <td><strong>Copper &amp; Deepslate Copper</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td>Inherits Vanilla (2x)</td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Override: <code>ig:ore_minecraft_copper_ore</code></td>
-    </tr>
-    <tr>
-      <td><strong>Modded Ores (Tin, Lead, Silver)</strong></td>
-      <td><code>100%</code> (1.0x)</td>
-      <td>Inherits Modded (1.2x)</td>
-      <td><code>1000%</code> (10.0x)</td>
-      <td>Auto-registered dynamic GameRule per ore</td>
+      <td><strong>Per-Ore Dynamic Rules</strong></td>
+      <td>Inherits global</td>
+      <td><code>100</code> (defers to global)</td>
+      <td><code>0–1000</code></td>
+      <td><code>ig:ore_&lt;namespace&gt;_&lt;path&gt;</code></td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>🚀 In-Game Commands &amp; Quick Start</h2>
-<p>Ore Amplifier includes a dedicated Brigadier command suite under <code>/oreamp</code> with tab completion:</p>
-<pre><code>/oreamp help                                   → Display in-game help manual and command list
-/oreamp status                                 → View current global rates and active custom override count
-/oreamp get &lt;vanilla|modded|vein_size&gt;         → Query current global rate for a category
-/oreamp set &lt;vanilla|modded|vein_size&gt; &lt;val&gt;   → Update a global multiplier (e.g. /oreamp set vanilla 300)
-/oreamp ore &lt;ore_id&gt;                           → Query the exact multiplier for a specific ore block
-/oreamp ore &lt;ore_id&gt; &lt;0-1000&gt;                  → Override a specific ore (e.g. /oreamp ore minecraft:diamond_ore 500)
-/oreamp reset                                  → Reset all multipliers back to official defaults (200/120/100)
-/oreamp reload                                 → Reload JSON config templates &amp; re-sync active GameRules</code></pre>
-<hr>
-<h2>⚙️ Configuration (Native GameRules)</h2>
-<blockquote><p><strong>💡 Config vs. In-Game GameRules:</strong> The global configuration file (<code>config/ore-amplifier.json</code>) only defines default values for newly created worlds. In existing worlds, change settings in-game via the <strong>Edit Game Rules</strong> UI screen or the <code>/oreamp</code> / <code>/gamerule</code> commands.</p></blockquote>
+<h2>In-Game Commands (<code>/oreamp</code>)</h2>
 <table>
   <thead>
     <tr>
-      <th>GameRule Name</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Valid Range</th>
+      <th>Command</th>
       <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>ig:ore_vanilla_global</code></td>
-      <td><code>Integer</code></td>
-      <td><code>200</code></td>
-      <td><code>1</code> to <code>1000</code></td>
-      <td>Global multiplier for all vanilla ores (permille: <code>200</code> = 2.0x, <code>500</code> = 5.0x).</td>
+      <td><code>/oreamp help</code></td>
+      <td>Displays command help and syntax.</td>
     </tr>
     <tr>
-      <td><code>ig:ore_modded_global</code></td>
-      <td><code>Integer</code></td>
-      <td><code>120</code></td>
-      <td><code>1</code> to <code>1000</code></td>
-      <td>Global multiplier for all modded ores (permille: <code>120</code> = 1.2x, <code>200</code> = 2.0x).</td>
+      <td><code>/oreamp status</code></td>
+      <td>Prints current global multipliers and active overrides.</td>
     </tr>
     <tr>
-      <td><code>ig:ore_vein_size_multiplier</code></td>
-      <td><code>Integer</code></td>
-      <td><code>100</code></td>
-      <td><code>100</code> to <code>500</code></td>
-      <td>Vein volume multiplier scaling individual cluster size (<code>100</code> = 1.0x).</td>
+      <td>`/oreamp get <vanilla\</td>
+      <td>modded\</td>
+      <td>vein_size>`</td>
+      <td>Reads the active value for a global category.</td>
     </tr>
     <tr>
-      <td><code>ig:ore_<namespace>_<path></code></td>
-      <td><code>Integer</code></td>
-      <td><code>100</code></td>
-      <td><code>0</code> to <code>1000</code></td>
-      <td>Granular per-ore rule. <code>100</code> inherits global fallback; other values override specifically.</td>
+      <td>`/oreamp set <vanilla\</td>
+      <td>modded\</td>
+      <td>vein_size> <val>`</td>
+      <td>Updates a global multiplier (OP Level 2).</td>
+    </tr>
+    <tr>
+      <td><code>/oreamp ore &lt;ore_id&gt; [&lt;0-1000&gt;]</code></td>
+      <td>Inspects or overrides a specific ore ID (<code>100</code> prunes/defers, <code>0</code> disables).</td>
+    </tr>
+    <tr>
+      <td><code>/oreamp reset</code></td>
+      <td>Resets multipliers to defaults (<code>200</code> / <code>120</code> / <code>100</code>).</td>
+    </tr>
+    <tr>
+      <td><code>/oreamp reload</code></td>
+      <td>Reloads <code>config/ore-amplifier.json</code> and syncs rules.</td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>📖 In-Depth How-To &amp; Operational Playbook</h2>
-<h3>1. Drop-In Setup &amp; Baseline Initialization</h3>
+<h2>Configuration &amp; Override Precedence</h2>
+<blockquote><p><strong>Config vs. GameRules Precedence:</strong> Global settings (<code>vanillaGlobalMultiplier</code>, <code>moddedGlobalMultiplier</code>, <code>veinSizeMultiplier</code>) in <code>config/ore-amplifier.json</code> act as defaults for newly created worlds (and optional <strong>ModMenu + YACL v3</strong> singleplayer UI). However, explicit per-ore entries in JSON <code>perOreMultipliers</code> (or <code>/oreamp ore &lt;ore_id&gt;</code>) are checked <strong>first</strong> in <code>OreLogic.getMultiplier</code>, taking precedence over dynamic <code>ig:ore_*</code> GameRules.</p></blockquote>
+<hr>
+<h2>Operational Playbook</h2>
 <ol>
-  <li>Place <code>ore-amplifier-*.jar</code> along with <strong>Fabric API</strong> and <strong>Dasik Library</strong> into your <code>mods</code> directory.</li>
-  <li>On first startup, the mod creates <code>config/ore-amplifier.json</code> with recommended baseline defaults (<code>vanilla: 200</code>, <code>modded: 120</code>, <code>veinSize: 100</code>).</li>
+  <li><strong>Adjust Rates Live:</strong> Use <code>/oreamp set vanilla 300</code> or <code>/oreamp ore minecraft:diamond_ore 400</code>.</li>
+  <li><strong>Generate New Chunks:</strong> Ore changes affect <strong>newly generated terrain</strong>; explore beyond existing chunk borders (or prune unused chunks with an external world editor) to see updated veins.</li>
+  <li><strong>Exclude Custom Features:</strong> Tag custom blocks or placed features under <code>#c:ore_amplifier_blacklist</code> or <code>#ore-amplifier:blacklist</code>.</li>
 </ol>
-<h3>2. Live In-Game Tuning vs. Global Template</h3>
+<hr>
+<h2>Recommended Sister Mods</h2>
 <ul>
-  <li><strong>For New Worlds</strong>: Configure global baseline defaults via ModMenu + YACL or edit <code>config/ore-amplifier.json</code> before creating your world.</li>
-  <li><strong>For Existing Worlds</strong>: Use <code>/oreamp set vanilla <val></code>, <code>/oreamp set modded <val></code>, or <code>/gamerule ig:ore_vanilla_global <val></code>. Settings apply to all newly generated chunks immediately with zero server restart!</li>
-</ul>
-<h3>3. Dialing In Custom Mineral Economies</h3>
-<ul>
-  <li>Want diamonds to be common while keeping iron scarce? Run <code>/oreamp ore minecraft:diamond_ore 400</code> and <code>/oreamp ore minecraft:iron_ore 100</code>.</li>
-  <li>Want massive mega-veins? Increase <code>ig:ore_vein_size_multiplier</code> to <code>200</code> or <code>300</code> via <code>/oreamp set vein_size 200</code>. This multiplies the block count inside each individual vein cluster.</li>
-</ul>
-<h3>4. Exploring &amp; Verifying Amplification in New Chunks</h3>
-<ul>
-  <li>Remember that Minecraft generates world terrain once per chunk. Travel past your existing chunk boundaries to discover freshly generated terrain containing your amplified ore density.</li>
-  <li>On established servers, server admins can prune unused border chunks with tools like MCA Selector to regenerate surrounding lands with updated ore multipliers.</li>
-</ul>
-<h3>5. Troubleshooting &amp; Blacklists</h3>
-<ul>
-  <li>To exclude a modded block from amplification, add it to the datapack tag <code>#c:ore_amplifier_blacklist</code> or <code>#ore-amplifier:blacklist</code>.</li>
-  <li>If you ever want to return to clean defaults, simply type <code>/oreamp reset</code>.</li>
+  <li><a href="https://www.curseforge.com/minecraft/mc-mods/instant-gratification-magnet-let-me-get-that"><strong>Magnet (Let Me Get That!)</strong></a>: Draws mined ores and XP orbs directly toward your player.</li>
+  <li><a href="https://www.curseforge.com/minecraft/mc-mods/ig-item-clumps"><strong>Item Clumps</strong></a>: Merges ground drops into larger clumps during heavy mining runs.</li>
+  <li><a href="https://www.curseforge.com/minecraft/mc-mods/instant-gratification-durability-multiplier"><strong>Durability Multiplier</strong></a>: Scales pickaxe and tool durability globally or per item type.</li>
 </ul>
 <hr>
-<h2>🧩 Recommended Sister Mods</h2>
-<p>If you enjoy <strong>Ore Amplifier</strong>, these companion mods from the <strong>Instant Gratification Collection</strong> plug in seamlessly:</p>
-<ul>
-  <li>🧲 <a href="https://modrinth.com/mod/instant-gratification-magnet,-let-me-get-that!"><strong>Magnet (Let Me Get That!)</strong></a>: Automatically suction freshly mined ores and experience orbs into your inventory before they fall into lava or deep caves.</li>
-  <li>📦 <a href="https://modrinth.com/mod/ig-item-clumps"><strong>Item Clumps</strong></a>: Merges massive mining drops into single lightweight entities with holographic count labels, eliminating entity lag in strip mines.</li>
-  <li>⚒️ <a href="https://modrinth.com/mod/instant-gratification-durability-multiplier"><strong>Durability Multiplier</strong></a>: Multiply tool durability or activate God Mode so your pickaxes and maces never shatter during extended mining runs.</li>
-</ul>
-<blockquote><p>🌟 <em>Explore the full <a href="https://modrinth.com/collection/instant-gratification"><strong>Instant Gratification Collection</strong></a> for more high-convenience enhancements.</em></p></blockquote>
-<hr>
-<h3>💬 Join the Community &amp; Get Support</h3>
-<p>Looking for help, want to test early beta builds, or vote on upcoming features? Join my official Discord community!</p>
+<h2>Support &amp; Credits</h2>
 <p align="center">
-  <a href="https://discord.gg/EV99bgAFqb">
-    <img src="https://img.shields.io/badge/💬_Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Official Discord">
-  </a>
+  <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
+  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
 </p>
-<hr>
-<h2>☕ Support</h2>
-<p>If you enjoy the <strong>Instant Gratification Collection</strong>, consider fueling future updates!</p>
-<p align="center">
-  <a href="https://ko-fi.com/rifaditya"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi"></a>
-  <a href="https://sociabuzz.com/rifaditya"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
-  <a href="https://saweria.co/rifaditya"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
-</p>
-<blockquote><p><strong>🇮🇩 Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal/Ko-fi!</p></blockquote>
-<hr>
-<h2>📜 Credits &amp; Modpack Permissions</h2>
+<blockquote><p><strong>Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal or Ko-fi.</p></blockquote>
 <table>
   <thead>
     <tr>
@@ -251,29 +164,20 @@
     </tr>
     <tr>
       <td><strong>Collection</strong></td>
-      <td>Instant Gratification</td>
+      <td>Instant Gratification Collection</td>
     </tr>
     <tr>
       <td><strong>License</strong></td>
-      <td><a href="https://rifaditya.github.io/DSRL/">Dasik Source-on-Request License (DSRL v1.0)</a></td>
+      <td><a href="https://rifaditya.github.io/DSRL/license.html">Dasik Source-on-Request License (DSRL v1.0)</a></td>
     </tr>
     <tr>
-      <td><strong>Source Code</strong></td>
-      <td>Available on direct request via <a href="https://discord.gg/EV99bgAFqb">Discord</a> or email (<code>dasikigaijinn.dev@gmail.com</code>)</td>
-    </tr>
-    <tr>
-      <td><strong>Issue Tracker</strong></td>
-      <td><a href="https://discord.gg/EV99bgAFqb">Discord Support</a></td>
-    </tr>
-    <tr>
-      <td><strong>Documentation / Wiki</strong></td>
-      <td><a href="https://dasik-mc-studio.pages.dev/instant-gratification-ore-amplifier/">Official Documentation Portal</a></td>
+      <td><strong>Documentation</strong></td>
+      <td><a href="https://dasik-mc-studio.pages.dev/instant-gratification-ore-amplifier/">Official Studio Docs</a></td>
     </tr>
   </tbody>
 </table>
-<blockquote><p><strong>📦 Modpack Permissions &amp; Distribution:</strong><br> You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited. <br><br> <strong>⚖️ License &amp; Fork Guidelines (No Zero-Change Re-uploads):</strong><br> This project is open-source under <a href="https://rifaditya.github.io/DSRL/"><strong>DSRL v1.0</strong></a>. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under <strong>DSRL v1.0</strong> with proper attribution.<br> <strong>However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.</strong></p></blockquote>
+<blockquote><p><strong>Modpack Permissions &amp; Distribution:</strong><br> You are welcome to include this mod in any modpack on active official platforms. However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is prohibited. <br><br> <strong>License &amp; Fork Guidelines (DSRL v1.0):</strong><br> This project is licensed under <a href="https://rifaditya.github.io/DSRL/license.html"><strong>DSRL v1.0</strong></a>. Substantial forks or community ports must credit Dasik (Rifaditya), remain under <strong>DSRL v1.0</strong>, and use a distinct name, ID, and icon.<br> <strong>Zero-change 1:1 re-uploads or clone forks without meaningful functional changes are not permitted.</strong></p></blockquote>
 <hr>
 <p align="center">
-  <strong>Made with ❤️ for the Minecraft community</strong><br>
-  <em>Part of the Instant Gratification Collection</em>
-</p>
+  <strong>Made for the Minecraft community</strong><br>
+  <em>Part of the Instant Gratification Collection</em><br><em>Last updated: December 9, 2026</em><br><em>Description last updated: December 9, 2026</em></p>

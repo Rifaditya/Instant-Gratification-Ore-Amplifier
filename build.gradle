@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15.2'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -105,7 +105,8 @@ afterEvaluate {
                 }
                 if (jarFile.exists()) {
                     def mcVer = project.hasProperty('minecraft_version') ? project.minecraft_version.toString() : ""
-                    def targetSubdir = mcVer.startsWith("26.3") ? "MC 26.3" :
+                    def targetSubdir = mcVer.startsWith("26.4") ? "MC 26.4.1" :
+                                       mcVer.startsWith("26.3") ? "MC 26.3" :
                                        mcVer.startsWith("26.2") ? "MC 26.2" :
                                        mcVer.startsWith("26.1") ? "MC 26.1.2" :
                                        mcVer.startsWith("1.21.11") ? "MC 1.21.11" :
@@ -131,7 +132,10 @@ afterEvaluate {
                     println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to central Archive directory: ${collectionArchive.canonicalPath}"
 
                     // 2. Dynamic Modrinth Profile Sync (Strictly matching target Minecraft version)
-                    def targetProfiles = mcVer.startsWith("26.3") ? [
+                    def targetProfiles = mcVer.startsWith("26.4") ? [
+                        file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.4.1/mods"),
+                        file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.4.1/mods")
+                    ] : mcVer.startsWith("26.3") ? [
                         file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.3/mods"),
                         file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods")
                     ] : mcVer.startsWith("26.2") ? [

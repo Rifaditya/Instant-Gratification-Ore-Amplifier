@@ -105,7 +105,7 @@ public class OreLogic {
         if (context == null || placedFeature == null) {
             return false;
         }
-        WorldGenLevel level = context.getLevel();
+        WorldGenLevel level = context.level();
         if (level == null) {
             return false;
         }

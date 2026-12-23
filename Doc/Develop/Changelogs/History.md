@@ -1,5 +1,12 @@
 # History
 
+## [1.4.0+26.3] - 2026-12-22
+
+### Root-Code Hardening & Worldgen Hot-Path Optimization ([BL-OA-016])
+* **What**: Ported all `BL-OA-015` worldgen hot-path optimizations, config/command thread-safety fixes, lifecycle cache cleanups, and 5-pillar regression tests to `Ore Amplifier v26.3`.
+* **Why**: Eliminates mid-worldgen dynamic GameRule registry mutation, activates `#c:ore_amplifier_blacklist` / `#ore-amplifier:blacklist` `PlacedFeature` tags, prevents `SERVER_INSTANCE` retention leaks on stop, and fixes `/oreamp status` + post-reload save callback stale references.
+* **How**: Replaced hot-path `registerInteger()` with read-only `getIntRule()`, added bounded `META_CACHE`/`BLOCK_BLACKLIST_CACHE`/`PLACED_FEATURE_BLACKLIST_CACHE` + `AtomicInteger LOG_COUNT`, adapted `OreLogic.resolveFeatureId()` for `AbstractOreFeature`, preserved `RepeatingPlacementMixin` interface + 4-arg `OreFeatureMixin`, updated `build.gradle` `MavenCentralLWJGL` + `DSRL v1.0` manifest, and verified via `24/24` Gradle tests, `code_auditor.py` (`13/13`), and live MC `26.3` Layer 2 vanilla `PLAY` join.
+
 ## [1.3.24+26.3] - 2026-11-29
 
 ### MC 26.3 Mixin Startup & Worldgen Hotfix ([BL-OA-014])
